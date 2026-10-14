@@ -13,8 +13,8 @@ My personal agent skills, shared by omp, Claude Code, and Codex. Git is the sour
 ```bash
 git clone <repo-url> ~/agent-skills
 cd ~/agent-skills
-./install.sh              # all agents
-./install.sh omp claude   # or a subset
+./install.sh              # detected agents only (binary or config dir present)
+./install.sh codex        # force an agent it couldn't detect
 ```
 
 After `git pull`, skills update everywhere — no re-linking.

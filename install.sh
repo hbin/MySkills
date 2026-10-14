@@ -5,12 +5,6 @@ set -u
 
 repo="$(cd "$(dirname "$0")" && pwd)"
 
-if [ $# -gt 0 ]; then
-  agents=("$@")
-else
-  agents=(omp claude codex)
-fi
-
 root_for() {
   case "$1" in
     omp)    echo "$HOME/.agents/skills" ;;
@@ -19,6 +13,31 @@ root_for() {
     *)      return 1 ;;
   esac
 }
+
+present() {  # installed = binary on PATH or config dir exists
+  case "$1" in
+    omp)    command -v omp    >/dev/null 2>&1 || [ -d "$HOME/.omp" ]    || [ -d "$HOME/.agents" ] ;;
+    claude) command -v claude >/dev/null 2>&1 || [ -d "$HOME/.claude" ] ;;
+    codex)  command -v codex  >/dev/null 2>&1 || [ -d "$HOME/.codex" ] ;;
+  esac
+}
+
+if [ $# -gt 0 ]; then
+  agents=("$@")
+else
+  agents=()
+  for a in omp claude codex; do
+    if present "$a"; then
+      agents+=("$a")
+    else
+      echo "skip (agent not installed): $a"
+    fi
+  done
+  if [ ${#agents[@]} -eq 0 ]; then
+    echo "no agent detected; force with: ./install.sh <omp|claude|codex>..." >&2
+    exit 1
+  fi
+fi
 
 for agent in "${agents[@]}"; do
   root="$(root_for "$agent")" || { echo "unknown agent: $agent (omp|claude|codex)" >&2; exit 1; }
