@@ -1,6 +1,6 @@
 # agent-skills
 
-My personal agent skills, shared by omp, Claude Code, and Codex. Git is the source of truth; `install.sh` symlinks each skill into the agents' skill folders.
+My personal agent skills, shared by omp, Claude Code, Codex, and WorkBuddy. Git is the source of truth; `install.sh` symlinks each skill into the agents' skill folders.
 
 ## Skills
 
@@ -14,8 +14,20 @@ My personal agent skills, shared by omp, Claude Code, and Codex. Git is the sour
 git clone <repo-url> ~/agent-skills
 cd ~/agent-skills
 ./install.sh              # detected agents only (binary or config dir present)
-./install.sh codex        # force an agent it couldn't detect
+./install.sh workbuddy    # force an agent it couldn't detect
 ```
+
+Targets:
+
+| Agent | Skill root |
+| --- | --- |
+| omp, Codex | `~/.agents/skills` |
+| Claude Code | `~/.claude/skills` |
+| WorkBuddy | `~/.workbuddy/skills` |
+
+Notes:
+
+- Codex reads `~/.agents/skills` and follows symlinked skill folders; that's why it shares omp's root.
 
 After `git pull`, skills update everywhere — no re-linking.
 
