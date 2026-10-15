@@ -1,6 +1,6 @@
-# agent-skills
+# Agent Skills
 
-My personal agent skills, shared by omp, Claude Code, Codex, and WorkBuddy. Git is the source of truth; `install.sh` symlinks each skill into the agents' skill folders.
+My personal agent skills, shared by omp, Claude Code, Codex, and WorkBuddy. `install.sh` symlinks each skill into the agents' skill folders.
 
 ## Skills
 
