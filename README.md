@@ -11,10 +11,9 @@ My personal agent skills, shared by omp, Claude Code, Codex, and WorkBuddy. `ins
 ## Install
 
 ```bash
-git clone <repo-url> ~/agent-skills
+git clone git@github.com:hbin/agent-skills.git ~/agent-skills
 cd ~/agent-skills
 ./install.sh              # detected agents only (binary or config dir present)
-./install.sh workbuddy    # force an agent it couldn't detect
 ```
 
 Targets:
