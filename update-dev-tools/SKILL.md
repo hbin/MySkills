@@ -27,7 +27,11 @@ brew outdated --verbose 2>/dev/null
 mise outdated 2>/dev/null || true
 ```
 
-PATH fallback: if `brew` is not on PATH but exists at `/opt/homebrew/bin/brew` (Apple Silicon) or `/usr/local/bin/brew` (Intel), prepend its `bin` to PATH first and use that `brew` for everything below.
+PATH fallback: if `brew` is not on PATH but exists at `/opt/homebrew/bin/brew` (Apple Silicon) or `/usr/local/bin/brew` (Intel), put it on PATH first and use that `brew` for everything below:
+
+```sh
+export PATH="/opt/homebrew/bin:$PATH"   # /usr/local/bin on Intel
+```
 
 ## 1. Homebrew
 
@@ -45,7 +49,7 @@ Absent → `skipped (not installed)`.
 
 Install method decides the updater:
 
-- `brew list --formula 2>/dev/null | grep -qx mise` → already upgraded by step 1; just show state.
+- `brew list --formula 2>/dev/null | grep -qx mise` → mise itself was already upgraded by step 1; skip `mise self-update` and go straight to the runtimes below.
 - otherwise (official installer or other) → `mise self-update`.
 
 Then upgrade the runtimes configured in `~/.config/mise/config.toml` (tools pinned to `latest` move to their newest versions):
@@ -65,10 +69,10 @@ Running shells keep the old versions until re-activated — tell the user a new 
 git -C ~/.oh-my-zsh pull --ff-only
 ```
 
-Update custom plugins too (each is its own git repo; a machine may have none):
+Update custom plugins and themes too — each is its own git repo (custom themes are usually clones, e.g. powerlevel10k), and a machine may have none:
 
 ```bash
-for g in ~/.oh-my-zsh/custom/plugins/*/.git; do
+for g in ~/.oh-my-zsh/custom/{plugins,themes}/*/.git; do
   [ -d "$g" ] && git -C "${g%/.git}" pull --ff-only
 done
 ```
@@ -86,10 +90,11 @@ omp --version
 
 Run this LAST: `omp update` replaces the omp binary while the current session may still be running it. The running process keeps the old version; the new one applies on next launch. Do not restart or re-exec the session as part of this skill.
 
-If `omp update` fails, the binary was probably installed through a package manager — report the error and let the user pick their installer of record rather than guessing:
+If `omp update` fails, something else owns the binary — report the error and let the user pick their installer of record rather than guessing:
 
 - brew tap → `brew upgrade`
 - npm global → `npm i -g @oh-my-pi/pi-coding-agent`
+- self-managed binary in `~/.local/bin` (the layout `omp update` normally replaces itself) → re-run the installer from the omp docs
 
 ## Report
 

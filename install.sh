@@ -3,7 +3,7 @@
 # Usage: ./install.sh [omp|claude|codex|workbuddy]...   (default: all detected)
 set -u
 
-repo="$(cd "$(dirname "$0")" && pwd)"
+repo="$(cd -P "$(dirname "$0")" && pwd -P)"
 
 root_for() {
   case "$1" in
@@ -21,10 +21,14 @@ present() {  # installed = binary on PATH or config dir exists
     claude)    command -v claude    >/dev/null 2>&1 || [ -d "$HOME/.claude" ] ;;
     codex)     command -v codex     >/dev/null 2>&1 || [ -d "$HOME/.codex" ] ;;
     workbuddy) command -v workbuddy >/dev/null 2>&1 || [ -d "$HOME/.workbuddy" ] ;;
+    *)         return 1 ;;
   esac
 }
 
 if [ $# -gt 0 ]; then
+  for agent in "$@"; do
+    root_for "$agent" >/dev/null || { echo "unknown agent: $agent (omp|claude|codex|workbuddy)" >&2; exit 1; }
+  done
   agents=("$@")
 else
   agents=()
@@ -47,12 +51,23 @@ for agent in "${agents[@]}"; do
   case "$linked_roots" in *"|$root|"*) continue ;; esac
   linked_roots="$linked_roots$root|"
   mkdir -p "$root"
+
+  # Drop links left behind by a skill that was renamed or deleted in the repo.
+  for link in "$root"/*; do
+    [ -L "$link" ] || continue
+    dest="$(readlink "$link")" || continue
+    [ "$(dirname "$dest")" = "$repo" ] || continue  # only links this repo created
+    [ -e "$link" ] && continue                      # still resolves
+    rm "$link"
+    echo "unlinked (skill removed): $link"
+  done
+
   for skill in "$repo"/*/; do
     name="$(basename "$skill")"
     [ -f "$skill/SKILL.md" ] || continue
     target="$root/$name"
     if [ -e "$target" ] && [ ! -L "$target" ]; then
-      echo "skip (not a symlink): $target"
+      echo "skip (not a symlink; remove it to link): $target"
       continue
     fi
     ln -sfn "${skill%/}" "$target"

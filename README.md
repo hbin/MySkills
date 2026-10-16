@@ -28,7 +28,7 @@ Notes:
 
 - Codex reads `~/.agents/skills` and follows symlinked skill folders; that's why it shares omp's root.
 
-After `git pull`, skills update everywhere — no re-linking.
+After `git pull`, skills update everywhere — no re-linking. `install.sh` is idempotent; re-run it after renaming or deleting a skill so the stale link is pruned out of each agent's skill folder.
 
 ## Add a skill
 
