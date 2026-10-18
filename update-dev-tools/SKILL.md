@@ -1,6 +1,6 @@
 ---
 name: update-dev-tools
-description: Update core dev tooling on any of the user's macOS machines — oh-my-zsh, Homebrew, mise, and oh-my-pi/omp — detecting what is installed and how it was installed before updating, with before/after version reporting. Use when the user asks to update or upgrade their dev tools, dotfiles tooling, or reports outdated tool versions.
+description: Update core dev tooling on any of the user's macOS machines — oh-my-zsh, Homebrew, mise, opencode, and oh-my-pi/omp — detecting what is installed and how it was installed before updating, with before/after version reporting. Use when the user asks to update or upgrade their dev tools, dotfiles tooling, or reports outdated tool versions.
 ---
 
 # Update Dev Tools
@@ -16,6 +16,7 @@ Capture what exists and its current state:
 ```bash
 command -v brew || ls /opt/homebrew/bin/brew /usr/local/bin/brew 2>/dev/null
 command -v mise;  mise --version 2>/dev/null
+command -v opencode; opencode --version 2>/dev/null
 command -v omp;   omp --version 2>/dev/null
 [ -d ~/.oh-my-zsh ] && git -C ~/.oh-my-zsh log -1 --format='oh-my-zsh %h (%cr)'
 ```
@@ -79,16 +80,38 @@ done
 
 `--ff-only` fails on local changes or divergence — do NOT `reset --hard` or force anything. Surface the failure and the repo's status to the user instead.
 
-## 4. oh-my-pi (omp)
+## 4. opencode
 
 Absent → `skipped (not installed)`.
+
+`opencode upgrade` detects its own install method and replaces the binary in place:
+
+```bash
+opencode upgrade
+opencode --version
+```
+
+Prefer the owning package manager when there is one, so you do not end up with two installs disagreeing:
+
+- Homebrew (including taps, so match the last path segment — `awk -F/ '{print $NF}'`) → step 1 already upgraded it; if it is still behind, `brew upgrade opencode`.
+- npm/pnpm/bun/yarn global → upgrade there (`opencode upgrade --method npm`, or the manager's own `-g` upgrade).
+
+`--method <curl|npm|pnpm|bun|yarn|vp|brew|winget>` forces a method when auto-detection picks wrong or several installs exist. A self-managed binary (curl installer, e.g. `~/.local/bin/opencode`) is the default case here.
+
+As with omp, a running session keeps the old version; the upgrade applies on the next launch, so do not restart or re-exec the session for it.
+
+## 5. oh-my-pi (omp)
+
+Absent → `skipped (not installed)`.
+
+Run this LAST, after opencode: `omp update` replaces the omp binary while the current session may still be running it. The running process keeps the old version; the new one applies on next launch. Do not restart or re-exec the session as part of this skill.
 
 ```bash
 omp update
 omp --version
 ```
 
-Run this LAST: `omp update` replaces the omp binary while the current session may still be running it. The running process keeps the old version; the new one applies on next launch. Do not restart or re-exec the session as part of this skill.
+`omp update` is normally self-managed, but confirm ownership first — if brew or npm installed it, update it there instead (`brew upgrade`, `npm i -g @oh-my-pi/pi-coding-agent`).
 
 If `omp update` fails, something else owns the binary — report the error and let the user pick their installer of record rather than guessing:
 
