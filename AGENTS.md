@@ -2,7 +2,7 @@
 
 Personal **agent skills** repo. Each top-level directory containing a `SKILL.md` is one skill; `install.sh` symlinks those directories into the skill folders of whatever agents are installed on the machine. There is no code to build, test, or lint — the "source" is prose plus bash snippets.
 
-Clone path assumed by the README: `~/agent-skills` (remote `git@github.com:hbin/agent-skills.git`).
+Clone path assumed by the README: `~/MySkills` (remote `git@github.com:hbin/agent-skills.git`).
 
 ## Layout
 
