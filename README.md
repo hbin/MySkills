@@ -12,7 +12,7 @@ My personal agent skills. `install.sh` symlinks each skill into the agents' skil
 ## Install
 
 ```bash
-git clone git@github.com:hbin/agent-skills.git ~/MySkills
+git clone git@github.com:hbin/MySkills.git ~/MySkills
 cd ~/MySkills
 ./install.sh              # detected agents only (binary or config dir present)
 ./install.sh --dry-run    # print what would change, touch nothing
