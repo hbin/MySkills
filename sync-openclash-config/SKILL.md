@@ -1,11 +1,11 @@
-\---  
-name: maintain-openclash-templates  
-description: Apply changed OpenClash Mihomo templates to their real phone or router configurations. Use when asked to sync template.phone.yaml to the user's iCloud Documents configurations or template.router.yaml to router 192.168.31.2, and restart OpenClash after a successful router update.  
-\---
+---
+name: sync-openclash-config
+description: Sync changed OpenClash Mihomo templates from ~/dotfiles/mihomo to their real phone or router configurations. Use when asked to sync template.phone.yaml to the user's iCloud Documents configurations or template.router.yaml to router 192.168.31.2, and restart OpenClash after a successful router update.
+---
 
-# Maintain OpenClash templates
+# Sync OpenClash config
 
-Maintain the canonical templates in `~/dotfiles/mihomo` and apply requested changes only to the corresponding live configuration target.
+Keep the canonical templates in `~/dotfiles/mihomo` and apply requested changes only to the corresponding live configuration target.
 
 ## Source templates and targets
 

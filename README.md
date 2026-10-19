@@ -7,7 +7,7 @@ My personal agent skills. `install.sh` symlinks each skill into the agents' skil
 | Skill | Does |
 | --- | --- |
 | `update-dev-tools` | Update oh-my-zsh, brew, mise, opencode, and oh-my-pi/omp. Detects what's installed per machine, skips missing tools, prints a before/after table. |
-| `maintain-openclash-templates` | Apply a changed Mihomo template from `~/dotfiles/mihomo` to its live config — phone via iCloud Documents or router at `192.168.31.2` — with YAML validation, timestamped backups, and an OpenClash restart on the router. |
+| `sync-openclash-config` | Sync a changed Mihomo template from `~/dotfiles/mihomo` to its live config — phone via iCloud Documents or router at `192.168.31.2` — with YAML validation, timestamped backups, and an OpenClash restart on the router. |
 
 ## Install
 
