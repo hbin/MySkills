@@ -17,9 +17,11 @@ README.md                           skill table + install/add-a-skill docs
 ```bash
 ./install.sh                       # all detected agents
 ./install.sh omp claude            # force specific ones
+./install.sh --dry-run workbuddy    # print what would change, touch nothing
 ```
 
 - Agents: `omp`, `codex`, `claude`, `workbuddy`. `omp` and `codex` share `~/.agents/skills`, so that root is linked only once.
+- Options may appear before or after agent names: `-n` / `--dry-run`, `-h` / `--help`. Unknown options exit 1.
 - Detection = binary on `PATH` or config dir present (`~/.omp`, `~/.agents`, `~/.claude`, `~/.codex`, `~/.workbuddy`). Nothing installed → exits 1.
 - `install.sh` is **idempotent**; re-run after renaming or deleting a skill so stale links get pruned.
 - Symlinks mean `git pull` updates every agent at once — no re-link needed. New/renamed skills only appear in the *next* agent session.
@@ -53,6 +55,6 @@ description: What it does. Use when the user asks to <triggers>.
 
 **Docs**: every skill must have a row in the README table. Adding a skill = `mkdir`, write `SKILL.md`, `./install.sh`, README row, commit.
 
-## Gotcha
+## Testing
 
-- `install.sh` has no `--dry-run` and there is no test suite. Review the script by reading it, and expect the first real run on a machine to actually re-link every skill.
+No test suite. `./install.sh --dry-run` is the preview: it prints every link it would create or prune and changes nothing. For a real check, run it against a throwaway `HOME` (`HOME=$(mktemp -d) ./install.sh workbuddy`) instead of your own.
