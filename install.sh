@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Symlink every skill in this repo into agent skill roots.
-# Usage: ./install.sh [--dry-run] [omp|claude|codex|workbuddy]...   (default: all detected)
+# Usage: ./install.sh [--dry-run] [claude|codex|workbuddy]...   (default: all detected)
 set -u
 
 dry=0
@@ -12,7 +12,7 @@ Usage: ./install.sh [options] [agent]...
   -n, --dry-run   print what would change, touch nothing
   -h, --help      show this help
 
-Agents: omp claude codex workbuddy (default: every agent detected)
+Agents: claude codex workbuddy (default: every agent detected)
 EOF
 }
 
@@ -30,7 +30,6 @@ repo="$(cd -P "$(dirname "$0")" && pwd -P)"
 
 root_for() {
   case "$1" in
-    omp)       echo "$HOME/.agents/skills" ;;
     claude)    echo "$HOME/.claude/skills" ;;
     codex)     echo "$HOME/.agents/skills" ;;
     workbuddy) echo "$HOME/.workbuddy/skills" ;;
@@ -40,7 +39,6 @@ root_for() {
 
 present() {  # installed = binary on PATH or config dir exists
   case "$1" in
-    omp)       command -v omp       >/dev/null 2>&1 || [ -d "$HOME/.omp" ]    || [ -d "$HOME/.agents" ] ;;
     claude)    command -v claude    >/dev/null 2>&1 || [ -d "$HOME/.claude" ] ;;
     codex)     command -v codex     >/dev/null 2>&1 || [ -d "$HOME/.codex" ] ;;
     workbuddy) command -v workbuddy >/dev/null 2>&1 || [ -d "$HOME/.workbuddy" ] ;;
@@ -51,11 +49,11 @@ present() {  # installed = binary on PATH or config dir exists
 if [ ${#requested[@]} -gt 0 ]; then
   agents=("${requested[@]}")
   for agent in "${agents[@]}"; do
-    root_for "$agent" >/dev/null || { echo "unknown agent: $agent (omp|claude|codex|workbuddy)" >&2; exit 1; }
+    root_for "$agent" >/dev/null || { echo "unknown agent: $agent (claude|codex|workbuddy)" >&2; exit 1; }
   done
 else
   agents=()
-  for a in omp claude codex workbuddy; do
+  for a in claude codex workbuddy; do
     if present "$a"; then
       agents[${#agents[@]}]="$a"
     else
@@ -63,14 +61,14 @@ else
     fi
   done
   if [ ${#agents[@]} -eq 0 ]; then
-    echo "no agent detected; force with: ./install.sh <omp|claude|codex|workbuddy>..." >&2
+    echo "no agent detected; force with: ./install.sh <claude|codex|workbuddy>..." >&2
     exit 1
   fi
 fi
 
-linked_roots="|"  # omp and codex share a root; link each root once
+linked_roots="|"  # link each skill root once
 for agent in "${agents[@]}"; do
-  root="$(root_for "$agent")" || { echo "unknown agent: $agent (omp|claude|codex|workbuddy)" >&2; exit 1; }
+  root="$(root_for "$agent")" || { echo "unknown agent: $agent (claude|codex|workbuddy)" >&2; exit 1; }
   case "$linked_roots" in *"|$root|"*) continue ;; esac
   linked_roots="$linked_roots$root|"
 

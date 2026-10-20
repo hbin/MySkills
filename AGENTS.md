@@ -16,13 +16,13 @@ README.md                           skill table + install/add-a-skill docs
 
 ```bash
 ./install.sh                       # all detected agents
-./install.sh omp claude            # force specific ones
+./install.sh claude                # force specific ones
 ./install.sh --dry-run workbuddy    # print what would change, touch nothing
 ```
 
-- Agents: `omp`, `codex`, `claude`, `workbuddy`. `omp` and `codex` share `~/.agents/skills`, so that root is linked only once.
+- Agents: `codex`, `claude`, `workbuddy`.
 - Options may appear before or after agent names: `-n` / `--dry-run`, `-h` / `--help`. Unknown options exit 1.
-- Detection = binary on `PATH` or config dir present (`~/.omp`, `~/.agents`, `~/.claude`, `~/.codex`, `~/.workbuddy`). Nothing installed → exits 1.
+- Detection = binary on `PATH` or config dir present (`~/.agents`, `~/.claude`, `~/.codex`, `~/.workbuddy`). Nothing installed → exits 1.
 - `install.sh` is **idempotent**; re-run after renaming or deleting a skill so stale links get pruned.
 - Symlinks mean `git pull` updates every agent at once — no re-link needed. New/renamed skills only appear in the *next* agent session.
 

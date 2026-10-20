@@ -6,7 +6,7 @@ My personal agent skills. `install.sh` symlinks each skill into the agents' skil
 
 | Skill | Does |
 | --- | --- |
-| `update-dev-tools` | Update oh-my-zsh, brew, mise, opencode, oh-my-pi/omp, then relaunch the Tinycast cask and confirm it is running. Detects what's installed per machine, skips missing tools, prints a before/after table. |
+| `update-dev-tools` | Update oh-my-zsh, brew, and mise, then relaunch the Tinycast cask and confirm it is running. Detects what's installed per machine, skips missing tools, prints a before/after table. |
 | `sync-openclash-config` | Sync a changed Mihomo template from `~/dotfiles/mihomo` to its live config — phone via iCloud Documents or router at `192.168.31.2` — with YAML validation, timestamped backups, and an OpenClash restart on the router. |
 
 ## Install
@@ -22,13 +22,13 @@ Targets:
 
 | Agent | Skill root |
 | --- | --- |
-| omp, Codex | `~/.agents/skills` |
+| Codex | `~/.agents/skills` |
 | Claude Code | `~/.claude/skills` |
 | WorkBuddy | `~/.workbuddy/skills` |
 
 Notes:
 
-- Codex reads `~/.agents/skills` and follows symlinked skill folders; that's why it shares omp's root.
+- Codex reads `~/.agents/skills` and follows symlinked skill folders.
 
 After `git pull`, skills update everywhere — no re-linking. `install.sh` is idempotent; re-run it after renaming or deleting a skill so the stale link is pruned out of each agent's skill folder.
 
