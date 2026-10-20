@@ -1,6 +1,6 @@
 ---
 name: update-dev-tools
-description: Update core dev tooling on any of the user's macOS machines — oh-my-zsh, Homebrew, mise, opencode, and oh-my-pi/omp — detecting what is installed and how it was installed before updating, with before/after version reporting. Use when the user asks to update or upgrade their dev tools, dotfiles tooling, or reports outdated tool versions.
+description: Update core dev tooling on any of the user's macOS machines — oh-my-zsh, Homebrew, mise, opencode, oh-my-pi/omp, and the Tinycast cask (relaunched after upgrade) — detecting what is installed and how it was installed before updating, with before/after version reporting. Use when the user asks to update or upgrade their dev tools, dotfiles tooling, or reports outdated tool versions.
 ---
 
 # Update Dev Tools
@@ -43,6 +43,23 @@ brew update
 brew upgrade
 brew cleanup
 ```
+
+### Relaunch upgraded GUI apps (Tinycast)
+
+Only on macOS, and only when the cask is installed — on other hosts or installs this is `skipped (not installed)`:
+
+```bash
+brew list --cask --versions tinycast 2>/dev/null
+pgrep -f 'Tinycast.app/Contents/MacOS/Tinycast' || echo 'not running'
+```
+
+After `brew upgrade` has returned, make sure the *new* bundle is the one running:
+
+1. If a process is running, quit it first so it does not stay on the pre-upgrade binary: `osascript -e 'quit app "Tinycast"'`, then wait for the process to disappear (a few seconds). Note in the report whether it was running before the upgrade.
+2. Start it: `open -a Tinycast` (start it even if it was not running before — the user wants it running after every update).
+3. Verify within ~10s: `pgrep -f 'Tinycast.app/Contents/MacOS/Tinycast'` and confirm the version with `brew list --cask --versions tinycast`.
+
+A launch failure must not stop later steps: capture the exact error (`open` exit status / stderr, or no process after the wait), continue, and mark it prominently in the report as **Tinycast did not start** — do not bury it in the notes column.
 
 ## 2. mise
 
@@ -123,5 +140,6 @@ If `omp update` fails, something else owns the binary — report the error and l
 
 Finish with one table: tool | before | after | notes (e.g. "12 formulae upgraded", "python 3.15.0 → 3.15.1", "already up to date", "skipped (not installed)").
 
+- If Tinycast was installed, the table plus a one-line status must say whether it is running after the update; a failed launch gets its own highlighted line at the end (exact error), not just a notes cell.
 - A failed step must not stop the remaining steps; list failures at the end with the exact error output.
 - No destructive git operations anywhere. Local changes are the user's; report conflicts, never discard them.
