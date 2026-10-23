@@ -7,7 +7,6 @@ My personal agent skills. `install.sh` symlinks each skill into the agents' skil
 | Skill | Does |
 | --- | --- |
 | `update-dev-tools` | Update oh-my-zsh, brew, and mise, then relaunch the Tinycast cask and confirm it is running. Detects what's installed per machine, skips missing tools, prints a before/after table. |
-| `sync-openclash-config` | Sync a changed Mihomo template from `~/dotfiles/mihomo` to its live Stash config in iCloud Documents or the OpenClash router from `OPENCLASH_ROUTER` in the skill's local `.env`, with validation and timestamped backups. Restarts OpenClash only when explicitly requested. |
 
 ## Install
 
