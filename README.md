@@ -7,6 +7,7 @@ My personal agent skills. `install.sh` symlinks each skill into the agents' skil
 | Skill | Does |
 | --- | --- |
 | `update-dev-tools` | Update oh-my-zsh, brew, and mise, then relaunch the Tinycast cask and confirm it is running. Detects what's installed per machine, skips missing tools, prints a before/after table. |
+| `media-library-curator` | General guidance for auditing, scraping and organizing movie/TV libraries, filling missing metadata from TMDB, with consistent Plex/Kodi/Jellyfin folder, file, NFO, artwork and subtitle naming. Library root and scraping tool are supplied at use time. |
 
 ## Install
 
